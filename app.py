@@ -3,6 +3,7 @@ from flask_cors import CORS,cross_origin
 import cv2
 import numpy as np
 import sqlite3
+from database import InsertOrUpdate
 from PIL import Image
 import os
 from keras.preprocessing.image import img_to_array
@@ -19,23 +20,6 @@ recognizer=cv2.face.LBPHFaceRecognizer_create()
 path=os.path.abspath('dataset')
 model = tf.keras.models.load_model('my_model.h5')
 
-def InsertOrUpdate(Id, Name, Gender, Occupation, Age):
-    con=sqlite3.connect("FaceBase.db")
-    cmd="SELECT * FROM People WHERE ID="+str(Id)
-    cursor=con.execute(cmd)
-    isRecordExist=0
-    for row in cursor:
-        isRecordExist=1
-    if(isRecordExist==1):
-        cmd="UPDATE People SET Name=%r ,Gender=%r ,Occupation=%r ,Age=%r WHERE ID=%d"%(Name,Gender,Occupation,Age,int(Id))
-        con.execute(cmd)
-        con.commit()
-        
-    else:
-        cmd="INSERT INTO People Values(%r,%r,%r,%r,%r)"%(Id, Name, Gender, Occupation, Age)
-        con.execute(cmd)
-        con.commit()
-        con.close()
 
 def train(path):
     imgPaths=[os.path.join(path,f) for f in os.listdir(path)]
@@ -154,7 +138,7 @@ def gen():
 
         arms_detect(frame)
         ret, jpeg = cv2.imencode('.jpg', frame)
-        image= jpeg.tobytes()
+        image= jpeg.tobyes()
         yield (b'--frame\r\n'
                b'Content-Type: image/jpeg\r\n\r\n' + image + b'\r\n\r\n')
 
