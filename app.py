@@ -20,7 +20,6 @@ recognizer=cv2.face.LBPHFaceRecognizer_create()
 path=os.path.abspath('dataset')
 model = tf.keras.models.load_model('my_model.h5')
 
-
 def train(path):
     imgPaths=[os.path.join(path,f) for f in os.listdir(path)]
     faces=[]
