@@ -138,7 +138,7 @@ def gen():
 
         arms_detect(frame)
         ret, jpeg = cv2.imencode('.jpg', frame)
-        image= jpeg.tobyes()
+        image= jpeg.tobytes()
         yield (b'--frame\r\n'
                b'Content-Type: image/jpeg\r\n\r\n' + image + b'\r\n\r\n')
 
