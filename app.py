@@ -45,14 +45,6 @@ def getProfile(id):
     return profile
 
 def arms_detect(frame):
-    font = cv2.FONT_HERSHEY_SIMPLEX 
-    org = (50, 50) 
-    # fontScale 
-    fontScale = 1
-    # Blue color in BGR 
-    color = (255, 0, 0) 
-    # Line thickness of 2 px 
-    thickness = 2
     image = cv2.resize(frame,(224, 224))
     # convert the image pixels to a numpy array
     image = img_to_array(image)
