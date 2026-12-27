@@ -4,6 +4,7 @@ import cv2
 import numpy as np
 import sqlite3
 from database import InsertOrUpdate
+from vision import annotate_detection_label
 from PIL import Image
 import os
 from keras.preprocessing.image import img_to_array
@@ -68,12 +69,7 @@ def arms_detect(frame):
     # print the classification
     #print(label[1])
     tag=label[1]
-    if tag in default_dict['warning']:
-        frame = cv2.putText(frame, 'Arms Detected', org, font,  
-                       fontScale, color, thickness, cv2.LINE_AA)
-    else:
-        frame = cv2.putText(frame, 'NO Arms Detected', org, font,  
-                       fontScale, color, thickness, cv2.LINE_AA)
+    return annotate_detection_label(frame, tag, default_dict['warning'], cv2)
     
 
 @app.route('/')
@@ -135,7 +131,7 @@ def gen():
                     #cv2.cv.putText(cv2.cv.fromarray(img),str(id),(x,y+h),font,255)
                     cv2.putText(frame, "Name:"+str(profile[1]), (x,y+h+30), fontface, 0.6, fontcolor, 2)
 
-        arms_detect(frame)
+        frame = arms_detect(frame)
         ret, jpeg = cv2.imencode('.jpg', frame)
         image= jpeg.tobytes()
         yield (b'--frame\r\n'
